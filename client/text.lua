@@ -22,9 +22,10 @@ function T.Parse(text, baseColor)
     local out, stack = {}, {}
     local color = baseColor
     local i, n = 1, #text
+    -- Ein rohes "\n" bricht die Zeile wie "|n" (FontString:SetText im Client).
     local function addText(s)
         for _, cp in ipairs(F.Codepoints(s)) do
-            out[#out + 1] = { k = "g", cp = cp, color = color }
+            out[#out + 1] = cp == 10 and { k = "br" } or { k = "g", cp = cp, color = color }
         end
     end
     while i <= n do
