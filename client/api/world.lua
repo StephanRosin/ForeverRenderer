@@ -226,6 +226,28 @@ local function installSpells()
     _G.C_SpellBook = _G.C_SpellBook or {}
     C_SpellBook.IsSpellKnown = function(id) local sp = list("spells")[id] return sp ~= nil and sp.known ~= false end
     C_SpellBook.IsSpellInSpellBook = C_SpellBook.IsSpellKnown
+    -- Das Zauberbuch: eine Zeile mit allen bekannten Zaubern des Zustands
+    -- (nach ID sortiert), wie SpellBookDocumentation.lua sie liefert.
+    local function bookIDs()
+        local ids = {}
+        for id, sp in pairs(list("spells")) do
+            if type(id) == "number" and sp.known ~= false then ids[#ids + 1] = id end
+        end
+        table.sort(ids)
+        return ids
+    end
+    C_SpellBook.GetNumSpellBookSkillLines = function() return 1 end
+    C_SpellBook.GetSpellBookSkillLineInfo = function(line)
+        if line ~= 1 then return nil end
+        return { name = "General", itemIndexOffset = 0, numSpellBookItems = #bookIDs(), isGuild = false, shouldHide = false }
+    end
+    C_SpellBook.GetSpellBookItemInfo = function(slot)
+        local id = bookIDs()[slot]
+        if not id then return nil end
+        local sp = list("spells")[id]
+        return { name = sp.name, spellID = id, actionID = id, itemType = Enum.SpellBookItemType.Spell,
+            iconID = sp.icon, subName = sp.rank or "", isPassive = false, isOffSpec = false, skillLineIndex = 1 }
+    end
     _G.IsSpellKnown = C_SpellBook.IsSpellKnown
     _G.IsPlayerSpell = C_SpellBook.IsSpellKnown
     _G.GetSpellInfo = function(id)
