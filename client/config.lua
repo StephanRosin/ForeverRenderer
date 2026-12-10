@@ -25,6 +25,14 @@ C.ADDONS = {
     ForeverProgressBars = DOCS .. "/ForeverProgressBars",
     InfoPanel = DOCS .. "/ForeverInfoPanel/InfoPanel",
     ScreenBackdrop = DOCS .. "/wow_addons_tbc/ScreenBackdrop",
+    ForeverThemes = DOCS .. "/Forever-Themes",
+    ForeverLootFinder = DOCS .. "/ForeverLootFinder",
+    ForeverBuffWheel = DOCS .. "/ForeverBuffWheel",
+    -- Stand-ins for AtlasLoot (invented loot tables), the Loot Finder's source.
+    AtlasLootClassic = C.ROOT .. "/fixtures/AtlasLootClassic",
+    AtlasLootClassic_DungeonsAndRaids = C.ROOT .. "/fixtures/AtlasLootClassic_DungeonsAndRaids",
+    ForeverDungeonJournal = C.ROOT .. "/fixtures/ForeverDungeonJournal",
+    AtlasLootClassic_Crafting = C.ROOT .. "/fixtures/AtlasLootClassic_Crafting",
 }
 
 local function newest(root, filter)
