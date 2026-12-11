@@ -28,6 +28,7 @@ C.ADDONS = {
     ForeverThemes = DOCS .. "/Forever-Themes",
     ForeverLootFinder = DOCS .. "/ForeverLootFinder",
     ForeverBuffWheel = DOCS .. "/ForeverBuffWheel",
+    ForeverSpellTimer = DOCS .. "/ForeverSpellTimer",
     -- Stand-ins for AtlasLoot (invented loot tables), the Loot Finder's source.
     AtlasLootClassic = C.ROOT .. "/fixtures/AtlasLootClassic",
     AtlasLootClassic_DungeonsAndRaids = C.ROOT .. "/fixtures/AtlasLootClassic_DungeonsAndRaids",
